@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Email Security Essentials</title>
+<meta name="claude:search" content="Sales website for Email Security Essentials, a series of 24 short training videos that teach Gmail and Outlook users to spot phishing, spoofed senders, fake links and invoice fraud. Visitors browse the episode list, see a sample scam email with its warning signs labelled, compare three ways to buy, and read an FAQ. Deep teal landing page with a coral accent, like a course or product launch page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0c1517);--ink:light-dark(#10282d,#e8f1f2);--mute:light-dark(#4d6468,#9fb4b7);
+--deep:#0b5563;--deeper:#083f4a;--coral:#ff7a59;--coralink:light-dark(#c2410c,#ff9a7f);
+--soft:light-dark(#eef6f6,#122326);--line:light-dark(#d5e4e5,#22393d);--red:#d93025;--card:light-dark(#fff,#14272a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;line-height:1.08;margin:0 0 .5em}
+h1{font-size:clamp(34px,5vw,54px);font-weight:800}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:800}
+h3{font-size:19px;font-weight:600}
+p{margin:0 0 1em;max-width:66ch}
+a{color:inherit}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:10px;font-weight:600;text-decoration:none;font-size:16px}
+.btn.pri{background:var(--coral);color:#2a0d03}
+.btn.ghost{border:2px solid currentColor}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--deeper);color:#fff;padding:0 max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:64px;flex-wrap:wrap}
+nav b{font-family:Montserrat,sans-serif;font-weight:800;margin-right:auto;display:flex;align-items:center;gap:10px}
+nav .links{display:flex;gap:18px;flex-wrap:wrap}
+nav .links a{text-decoration:none;opacity:.85;padding:10px 0}
+nav .links a:hover{opacity:1}
+@media(max-width:700px){nav .links{display:none}}
+
+/* hero */
+.hero{background:var(--deep);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,4vw,56px);align-items:center}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.hero p{font-size:18px;color:#d6ecef}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0 18px}
+.facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:26px}
+.facts div{font-size:14px;color:#bfe0e4}
+.facts strong{display:block;font:800 30px/1 Montserrat,sans-serif;color:#fff}
+
+/* email mock */
+.mock{background:#f6f8f9;color:#1f2a2d;border-radius:14px;box-shadow:0 30px 60px -20px #021a1f,0 0 0 10px #0e2f36;overflow:hidden;font-size:14px}
+.mock .bar{background:#e3e8ea;padding:9px 14px;display:flex;gap:6px;align-items:center}
+.mock .bar i{width:11px;height:11px;border-radius:50%;background:#c4cdd0;display:block}
+.mock .bar span{margin-left:12px;font-size:13px;color:#5b6a6e}
+.mock .body{padding:18px 20px 20px;background:#fff;position:relative}
+.mock .subj{font:600 18px/1.3 Inter,sans-serif;margin-bottom:12px}
+.mock .from{display:flex;gap:10px;align-items:center;margin-bottom:14px}
+.av{width:36px;height:36px;border-radius:50%;background:#8e5bd8;color:#fff;display:grid;place-items:center;font-weight:600;flex:none}
+.mock .addr{color:#5b6a6e;font-size:13px}
+.flag{outline:2.5px solid var(--red);outline-offset:2px;border-radius:4px;position:relative}
+.tag{display:inline-block;background:var(--red);color:#fff;font-size:12.5px;font-weight:600;border-radius:5px;padding:2px 8px;margin:4px 0 0}
+.mock .msg p{margin:0 0 .7em;font-size:14px;color:#1f2a2d}
+.mock .link{display:inline-block;background:#1a73e8;color:#fff;border-radius:5px;padding:8px 14px;font-weight:600}
+.hover{margin-top:10px;background:#202124;color:#e8eaed;font-size:12.5px;padding:6px 10px;border-radius:5px;display:inline-block}
+.note{font-size:13px;color:#bfe0e4;margin-top:10px}
+
+/* sections */
+.soft{background:var(--soft)}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px}
+.who div{padding:22px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.who strong{display:block;font:800 22px Montserrat,sans-serif;color:var(--coralink);margin-bottom:6px}
+
+/* episodes */
+.mods{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:22px;margin-top:28px}
+.mod{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 20px 14px}
+.mod h3{margin-bottom:2px}
+.mod small{color:var(--mute);font-size:13.5px}
+.mod ol{margin:12px 0 0;padding:0;list-style:none;counter-reset:e var(--start)}
+.mod li{counter-increment:e;display:flex;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:15px}
+.mod li::before{content:counter(e);font:600 13px/1.9 Montserrat,sans-serif;color:var(--coralink);min-width:22px}
+.mod .quiz{font-size:14px;color:var(--mute);padding-top:10px;border-top:1px solid var(--line)}
+
+/* buy */
+.buy{background:var(--deeper);color:#fff}
+.buy .lead{color:#cfe7ea}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:20px;margin-top:28px}
+.plan{background:#0f4f5b;border-radius:16px;padding:26px;display:flex;flex-direction:column}
+.plan.main{background:#fff;color:#10282d}
+.plan .price{font:800 40px/1 Montserrat,sans-serif;margin:10px 0 4px}
+.plan .via{font-size:14px;opacity:.8;margin-bottom:14px}
+.plan ul{padding-left:18px;margin:0 0 22px;flex:1}
+.plan li{margin:4px 0}
+.plan .btn{width:100%}
+.plan:not(.main) .btn{border:2px solid #fff;color:#fff}
+.small{font-size:13.5px;opacity:.85;margin-top:18px}
+
+/* faq */
+details{border-top:1px solid var(--line);padding:14px 0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600;font-size:17px;min-height:30px}
+details p{margin:10px 0 0;color:var(--mute)}
+
+footer{background:var(--deeper);color:#bfe0e4;font-size:14px}
+footer .wrap{display:flex;gap:16px 30px;flex-wrap:wrap;align-items:center}
+footer b{color:#fff;font-family:Montserrat,sans-serif;margin-right:auto}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <b><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 2 4 5.5v6.8c0 5.6 3.8 10 9 11.7 5.2-1.7 9-6.1 9-11.7V5.5z" fill="#ff7a59"/><path d="M8.5 12.8l3.2 3.2 5.8-6.2" stroke="#2a0d03" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Email Security Essentials</b>
+  <div class="links"><a href="#episodes">Episodes</a><a href="#teams">For teams</a><a href="#buy">Pricing</a><a href="#faq">FAQ</a></div>
+  <a class="btn pri" href="#buy">Get the series</a>
+</div></nav>
+
+<header class="hero band"><div class="wrap">
+  <div>
+    <h1>Spot the scam email before it costs you</h1>
+    <p>24 short videos that show, on a real-looking inbox, exactly where phishing emails give themselves away: the sender line, the link, the reply-to, the "urgent" request. No jargon, about two minutes each.</p>
+    <div class="cta">
+      <a class="btn pri" href="#buy">Get all 24 videos</a>
+      <a class="btn ghost" href="#episodes">See the episodes</a>
+    </div>
+    <div class="facts">
+      <div><strong>24</strong>episodes</div>
+      <div><strong>47 min</strong>total runtime</div>
+      <div><strong>4</strong>built-in quizzes</div>
+    </div>
+  </div>
+
+  <figure style="margin:0">
+    <div class="mock" role="img" aria-label="Example scam email with three warning signs outlined in red">
+      <div class="bar"><i></i><i></i><i></i><span>Inbox</span></div>
+      <div class="body">
+        <div class="subj">Updated bank details for invoice #4471</div>
+        <div class="from">
+          <div class="av">B</div>
+          <div><span class="flag"><b>Brightline Supply Co.</b> <span class="addr">&lt;ar@brightline-suppIy.com&gt;</span></span><br>
+          <span class="tag">Lookalike domain: capital I, not l</span></div>
+        </div>
+        <div class="msg">
+          <p>Hi Jordan, our bank has changed. Please send <span class="flag">today's payment</span> to the new account below so there's no late fee.</p>
+          <span class="tag">Urgency plus changed bank details</span>
+          <p style="margin-top:12px"><span class="link flag">View updated invoice</span></p>
+          <span class="hover">invoicehub-mailer.com/secure/login</span>
+          <span class="tag">Link goes somewhere else</span>
+        </div>
+      </div>
+    </div>
+    <figcaption class="note">A sample scam from episode 9, with the red flags the video teaches you to find.</figcaption>
+  </figure>
+</div></header>
+
+<section class="band"><div class="wrap">
+  <h2>Who it's for</h2>
+  <p>Many break-ins at small businesses start with a single email. These videos train the habit of checking before clicking.</p>
+  <div class="grid3 who">
+    <div><strong>Everyday email users</strong>Whether you use Gmail or Outlook, learn to read the sender, check a link without clicking, and tell your email app's real warnings from fake ones.</div>
+    <div><strong>Small offices</strong>Front desks, bookkeepers and managers who handle invoices, payroll and vendor emails, the main target of payment fraud.</div>
+    <div><strong>IT providers and trainers</strong>Hand clients a finished awareness course, with quizzes, branded with their own logo and colors.</div>
+  </div>
+</div></section>
+
+<section class="band soft" id="episodes"><div class="wrap">
+  <h2>The episodes</h2>
+  <p>Four modules of six videos, each followed by a short quiz. Captions are included on every video.</p>
+  <div class="mods" id="mods"></div>
+</div></section>
+
+<section class="band" id="teams"><div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:32px;align-items:center">
+  <div>
+    <h2>Your logo, your colors, your people</h2>
+    <p>For businesses, every video can be rebuilt with your company name in the example emails, your logo on the title cards, and your own "who to contact" line at the end. Employees see scams that look like they came from inside your own company, which is exactly how real attacks arrive.</p>
+    <p>Branded versions are delivered as MP4 files with caption files, ready for your training system, shared drive or staff meeting.</p>
+    <a class="btn pri" href="#buy">Order a branded version</a>
+  </div>
+  <div class="grid3 who" style="grid-template-columns:minmax(0,1fr)">
+    <div><strong>Gmail edition</strong>Available now. All 24 episodes, shown on a Gmail inbox.</div>
+    <div><strong>Outlook edition</strong>In production. The same lessons on Outlook and Microsoft 365.</div>
+  </div>
+</div></section>
+
+<section class="band buy" id="buy"><div class="wrap">
+  <h2>Get the series</h2>
+  <p class="lead">Checkout is handled by trusted marketplaces, so your card details never touch this site.</p>
+  <div class="plans">
+    <div class="plan main">
+      <h3>Personal</h3>
+      <div class="price">$49</div>
+      <div class="via">Instant download through Gumroad</div>
+      <ul><li>All 24 videos in HD, with captions</li><li>Printable quiz pack</li><li>Free updates to the Gmail edition</li></ul>
+      <a class="btn pri" href="https://gumroad.com/">Buy on Gumroad</a>
+    </div>
+    <div class="plan">
+      <h3>Online course</h3>
+      <div class="price">Udemy</div>
+      <div class="via">Watch anywhere, certificate of completion</div>
+      <ul><li>Stream on web and the Udemy app</li><li>Quizzes after each module</li><li>Lifetime access</li></ul>
+      <a class="btn" href="https://www.udemy.com/">Enroll on Udemy</a>
+    </div>
+    <div class="plan">
+      <h3>Branded for your business</h3>
+      <div class="price">from $299</div>
+      <div class="via">Ordered through Fiverr</div>
+      <ul><li>Your company name, logo and colors</li><li>All 24 episodes as MP4 + captions</li><li>Gmail or Outlook edition</li></ul>
+      <a class="btn" href="https://www.fiverr.com/">Order on Fiverr</a>
+    </div>
+  </div>
+  <p class="small">Sample prices and placeholder store links, to be replaced with the real listings.</p>
+</div></section>
+
+<section class="band" id="faq"><div class="wrap" style="max-width:860px">
+  <h2>Questions</h2>
+  <div id="faqs"></div>
+</div></section>
+
+<footer class="band" style="padding-block:28px"><div class="wrap">
+  <b>Email Security Essentials</b>
+  <a href="#episodes">Episodes</a><a href="#buy">Pricing</a><a href="#faq">FAQ</a>
+</div></footer>
+
+<script>
+{
+const mods=[
+ ["Read the message","Who really sent it",["Anatomy of a Gmail Message","Where Does That Link Really Go?","Gmail's Warning Banners","Display-Name Spoofing","Lookalike Domains","Reply-To Tricks"]],
+ ["Impostors and fraud","When the request looks legitimate",["The Boss Who Isn't Your Boss","When a Real Vendor Gets Hacked","Changed Bank Details and Invoice Fraud","A Hacked Coworker Shares a \"Document\"","Verify Before You Act","Fake Sign-In Pages"]],
+ ["Files, links and codes","The traps inside the email",["Shady Drive, Docs and Forms Shares","Dangerous Attachments","QR Code Phishing","Fake E-Signature Requests","Urgent Payments and Gift Cards","W-2, Payroll and Banking Requests"]],
+ ["Alerts and accounts","Protecting the account itself",["Fake Package, Tax and Legal Notices","Fake Security Alerts and \"Mailbox Full\" Warnings","Calendar Invite Scams","Risky App Permissions","MFA Fatigue and Fake Verification Prompts","Report It, and What to Do If You Clicked"]]
+];
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+document.getElementById("mods").innerHTML=mods.map(([t,s,eps],i)=>
+ `<div class="mod"><h3>${esc(t)}</h3><small>${esc(s)}</small><ol style="--start:${i*6}">${eps.map(e=>`<li>${esc(e)}</li>`).join("")}</ol><div class="quiz">Quiz ${i+1}: four questions</div></div>`).join("");
+
+const faqs=[
+ ["Do I need to be technical?","No. Each video shows one warning sign on a realistic inbox and explains it in plain language. If you can read an email, you can follow along."],
+ ["How do I get the videos after I pay?","Gumroad sends a download link to your email right away. Udemy gives you instant access in your account. Branded orders on Fiverr are delivered as files through the order page."],
+ ["Is checkout safe?","Payments are taken by Gumroad, Udemy or Fiverr, not by this site. They handle your card details and sales tax."],
+ ["Can I show the videos to my staff?","The Personal copy is for one person. For a team, choose the branded version, which is licensed for use across your business."],
+ ["Do the videos work for Outlook users?","The Gmail edition is built around Gmail's screens. An Outlook and Microsoft 365 edition is in production, and branded orders can choose either one."],
+ ["How long are the videos?","About two minutes each, 47 minutes in total, so one fits into a coffee break or the start of a staff meeting."]
+];
+document.getElementById("faqs").innerHTML=faqs.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
+}
+</script>
+</body>
+</html>
